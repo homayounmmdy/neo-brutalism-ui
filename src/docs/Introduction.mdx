@@ -1,0 +1,47 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Badge, Button, Card, Stat, Switch } from "../index";
+
+<Meta title="Introduction" />
+
+# Neo Brutalism UI
+
+**Bold borders. Hard shadows. Loud colors.** A React component kit for interfaces that refuse to be beige.
+
+<Unstyled>
+   <div className="sb-row" style={{ margin: "2rem 0" }}>
+      <Button color="yellow">Get started</Button>
+      <Button color="pink" variant="outline">
+         Star on GitHub
+      </Button>
+      <Badge color="lime">v1.0</Badge>
+      <Switch label="Dark mode, too" defaultChecked />
+   </div>
+</Unstyled>
+
+<Unstyled>
+   <div className="sb-grid" style={{ margin: "2rem 0" }}>
+      <Stat label="Components" value="22" color="cyan" />
+      <Stat label="Colors" value="9" color="pink" />
+      <Stat label="Themes" value="2" color="lime" />
+   </div>
+</Unstyled>
+
+## Why this kit
+
+- **22 components**: buttons, cards, alerts, a full set of form controls (input, textarea, select, date picker, checkbox, radio, switch), tables, tabs, modal, tooltip, progress and more.
+- **One color system.** Every component takes the same `color` prop: `neutral`, `yellow`, `cyan`, `pink`, `lime`, `violet`, `orange`, `red`, `green`.
+- **Light and dark.** Add the `dark` class to `<html>` (or use `ThemeToggle` / `useTheme`).
+- **Themeable with CSS variables.** Change borders, shadows, radius, fonts and colors without touching components. See **Theming**.
+- **Accessible.** Real labels, `aria-*` wiring, keyboard support in Select, DatePicker, Tabs and Modal, visible focus, and reduced-motion support.
+- **Typed.** Written in TypeScript; every prop is documented here.
+- **No Tailwind needed in your app.** One CSS file, built ahead of time.
+
+## Browse
+
+Use the sidebar: **Components**, **Forms**, **Data**, **Overlays**, and full **Examples** (a sign-up form and a dashboard). Every story has controls to try props live, and the toolbar switches light and dark.
+
+<Unstyled>
+   <Card title="Next" shadow="md" style={{ maxWidth: 520, marginTop: "2rem" }}>
+      Read **Getting Started** to install the kit, then **Theming** to make it yours.
+   </Card>
+</Unstyled>

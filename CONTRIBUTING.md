@@ -36,13 +36,7 @@ Replace `YOUR_USERNAME` with your GitHub username.
 npm install
 ```
 
-### 3. Start the Development Server
-
-```bash
-npm run dev
-```
-
-### 4. Run Storybook
+### 3. Run Storybook
 
 ```bash
 npm run storybook
@@ -52,7 +46,43 @@ Storybook is typically available at [http://localhost:6006](http://localhost:600
 
 Use Storybook to explore existing components, preview your changes, and verify that your contributions behave as expected.
 
-> If a script is unavailable, check the `scripts` section of `package.json` for the commands supported by the project.
+### 4. Check your work
+
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm test            # Vitest + Testing Library
+npm run build       # library build (dist/)
+npm run format      # Prettier
+```
+
+A pre-commit hook formats and lints staged files, and CI runs all of the above on every pull request.
+
+## 🗂️ Project Structure
+
+```
+src/
+├── components/<Name>/
+│   ├── <Name>.tsx           the component and its props type
+│   └── <Name>.stories.tsx   its stories
+├── styles/
+│   ├── tokens.css           design tokens and the color classes
+│   ├── base.css             what every component shares
+│   └── components/*.css     one file per component (nb- prefixed classes)
+├── hooks/                   useTheme, picker hooks
+├── lib/                     cn(), shared types (Color, Size)
+├── docs/                    Storybook pages (Introduction, Getting Started, Theming)
+├── examples/                full examples built from the kit
+├── test/                    component tests
+└── index.ts                 public exports
+```
+
+### Adding a component
+
+1. Create `src/components/<Name>/<Name>.tsx`. Accept `color` (from `Color`) and `className`, pass native props through, and use `forwardRef` for form controls.
+2. Style it in `src/styles/components/<name>.css` with `nb-` classes and the `--nb-*` tokens, then import that file in `src/styles/index.css`.
+3. Export it and its props type from `src/index.ts`.
+4. Add stories (Playground, colors, sizes, states) and tests.
 
 ## 🧩 Contributing Components
 
@@ -150,15 +180,15 @@ Before submitting, make sure that:
 
 Use descriptive commit messages. Conventional Commits are encouraged:
 
-| Prefix | Purpose |
-|---|---|
-| `feat:` | Add a feature or component |
-| `fix:` | Fix a bug |
-| `docs:` | Update documentation |
-| `style:` | Make styling changes |
+| Prefix      | Purpose                                |
+| ----------- | -------------------------------------- |
+| `feat:`     | Add a feature or component             |
+| `fix:`      | Fix a bug                              |
+| `docs:`     | Update documentation                   |
+| `style:`    | Make styling changes                   |
 | `refactor:` | Improve code without changing behavior |
-| `test:` | Add or update tests |
-| `chore:` | Maintenance tasks |
+| `test:`     | Add or update tests                    |
+| `chore:`    | Maintenance tasks                      |
 
 Examples:
 

@@ -1,0 +1,29 @@
+/*
+ * Neo Brutalism UI: the whole stylesheet.
+ * Import it once:  import "@homayounmmdy/neo-brutalism-ui/styles.css";
+ * Built with Tailwind CSS 4 at build time; your app does not need Tailwind.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./components/button.css" layer(components);
+@import "./components/badge.css" layer(components);
+@import "./components/card.css" layer(components);
+@import "./components/alert.css" layer(components);
+@import "./components/stat.css" layer(components);
+@import "./components/section-header.css" layer(components);
+@import "./components/field.css" layer(components);
+@import "./components/switch.css" layer(components);
+@import "./components/radio.css" layer(components);
+@import "./components/progress.css" layer(components);
+@import "./components/tooltip.css" layer(components);
+@import "./components/tabs.css" layer(components);
+@import "./components/modal.css" layer(components);
+@import "./components/theme-toggle.css" layer(components);
+@import "./components/table.css" layer(components);
+@import "./components/pickers.css" layer(components);

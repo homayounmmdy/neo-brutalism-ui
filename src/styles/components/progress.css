@@ -1,0 +1,46 @@
+.nb-progress {
+   color: var(--nb-fg);
+}
+.nb-progress-head {
+   display: flex;
+   justify-content: space-between;
+   margin-bottom: 0.4rem;
+   font-size: 0.85rem;
+   font-weight: var(--nb-weight-black);
+}
+.nb-progress-track {
+   height: 1.25rem;
+   background: var(--nb-surface);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   box-shadow: var(--nb-shadow-sm);
+   overflow: hidden;
+}
+.nb-progress-sm .nb-progress-track {
+   height: 0.75rem;
+}
+.nb-progress-lg .nb-progress-track {
+   height: 1.75rem;
+}
+.nb-progress-bar {
+   height: 100%;
+   background: var(--nb-fill);
+   border-right: var(--nb-border-width-thin) solid var(--nb-border-color);
+   transition: width 400ms var(--nb-ease);
+}
+.nb-progress-bar[style*="width: 0%"] {
+   border-right: 0;
+}
+.nb-progress-striped {
+   background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(0 0 0 / 0.18) 0 8px,
+      transparent 8px 16px
+   );
+   background-size: 22.6px 22.6px;
+   animation: nb-stripes 1s linear infinite;
+}
+@keyframes nb-stripes {
+   to {
+      background-position: 22.6px 0;
+   }
+}

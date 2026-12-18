@@ -1,0 +1,64 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting Started" />
+
+# Getting started
+
+## 1. Install
+
+The kit is installed from GitHub:
+
+```bash
+npm install github:homayounmmdy/neo-brutalism-ui
+```
+
+It needs React 18 or newer.
+
+## 2. Add the styles once
+
+```tsx
+// main.tsx, _app.tsx, layout.tsx …
+import "@homayounmmdy/neo-brutalism-ui/styles.css";
+```
+
+## 3. Use the components
+
+```tsx
+import { Button, Card, Input } from "@homayounmmdy/neo-brutalism-ui";
+
+export function Newsletter() {
+   return (
+      <Card title="Stay in the loop">
+         <Input label="Email" type="email" placeholder="you@example.com" color="yellow" />
+         <Button color="yellow" fullWidth>
+            Subscribe
+         </Button>
+      </Card>
+   );
+}
+```
+
+## Shared props
+
+| Prop                     | Values                                                                  | On                                         |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
+| `color`                  | `neutral` `yellow` `cyan` `pink` `lime` `violet` `orange` `red` `green` | every component                            |
+| `size`                   | `sm` `md` `lg` (Button also `xl`)                                       | buttons, badges, fields, choices, progress |
+| `label`, `hint`, `error` | text or elements                                                        | Input, Textarea, Select, DatePicker        |
+| `className`              | string                                                                  | every component                            |
+
+Form controls work **controlled** (`value` + `onChange`) or **uncontrolled** (`defaultValue`), and pass any other native attribute (`name`, `required`, `autoComplete` …) to the element underneath.
+
+## Dark mode
+
+Put `class="dark"` on `<html>`. The `useTheme()` hook does it for you, starts from the system setting and remembers the choice:
+
+```tsx
+import { useTheme } from "@homayounmmdy/neo-brutalism-ui";
+
+const { theme, toggleTheme } = useTheme();
+```
+
+## Next.js
+
+Components with state are client components. In the App Router, use them inside a `"use client"` file.

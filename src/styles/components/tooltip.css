@@ -1,0 +1,68 @@
+.nb-tooltip {
+   position: relative;
+   display: inline-flex;
+}
+.nb-tooltip-bubble {
+   position: absolute;
+   z-index: 50;
+   width: max-content;
+   max-width: 16rem;
+   padding: 0.4rem 0.6rem;
+   font-size: 0.8rem;
+   font-weight: var(--nb-weight-bold);
+   background: var(--nb-fill);
+   color: var(--nb-on-fill);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   box-shadow: var(--nb-shadow-sm);
+   pointer-events: none;
+   opacity: 0;
+   visibility: hidden;
+   transition:
+      opacity var(--nb-duration) var(--nb-ease),
+      transform var(--nb-duration) var(--nb-ease);
+}
+.nb-tooltip.nb-color-neutral .nb-tooltip-bubble {
+   background: #000;
+   color: #fff;
+}
+.dark .nb-tooltip.nb-color-neutral .nb-tooltip-bubble {
+   background: #fff;
+   color: #000;
+}
+.nb-tooltip:hover .nb-tooltip-bubble,
+.nb-tooltip:focus-within .nb-tooltip-bubble {
+   opacity: 1;
+   visibility: visible;
+}
+.nb-tooltip-top .nb-tooltip-bubble {
+   bottom: calc(100% + 10px);
+   left: 50%;
+   transform: translate(-50%, 4px);
+}
+.nb-tooltip-bottom .nb-tooltip-bubble {
+   top: calc(100% + 10px);
+   left: 50%;
+   transform: translate(-50%, -4px);
+}
+.nb-tooltip-left .nb-tooltip-bubble {
+   right: calc(100% + 10px);
+   top: 50%;
+   transform: translate(4px, -50%);
+}
+.nb-tooltip-right .nb-tooltip-bubble {
+   left: calc(100% + 10px);
+   top: 50%;
+   transform: translate(-4px, -50%);
+}
+.nb-tooltip-top:hover .nb-tooltip-bubble,
+.nb-tooltip-top:focus-within .nb-tooltip-bubble,
+.nb-tooltip-bottom:hover .nb-tooltip-bubble,
+.nb-tooltip-bottom:focus-within .nb-tooltip-bubble {
+   transform: translate(-50%, 0);
+}
+.nb-tooltip-left:hover .nb-tooltip-bubble,
+.nb-tooltip-left:focus-within .nb-tooltip-bubble,
+.nb-tooltip-right:hover .nb-tooltip-bubble,
+.nb-tooltip-right:focus-within .nb-tooltip-bubble {
+   transform: translate(0, -50%);
+}

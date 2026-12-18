@@ -1,49 +1,99 @@
 {
-  "name": "my-app",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "format": "prettier --write .",
-    "prepare": "husky",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
-  },
-  "dependencies": {
-    "@tanstack/react-query": "^5.90.11",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "lucide-react": "^0.554.0",
-    "next": "16.0.4",
-    "prettier": "^3.6.2",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "react-hook-form": "^7.66.1",
-    "recharts": "^3.5.0"
-  },
-  "devDependencies": {
-    "@chromatic-com/storybook": "latest",
-    "@storybook/addon-a11y": "10.6.3",
-    "@storybook/addon-docs": "^10.6.3",
-    "@storybook/addon-vitest": "^10.6.3",
-    "@storybook/nextjs-vite": "^10.6.3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitest/browser-playwright": "^4",
-    "@vitest/coverage-v8": "^4",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.4",
-    "eslint-plugin-storybook": "^10.6.3",
-    "playwright": "latest",
-    "storybook": "^10.6.3",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "vite": "latest",
-    "vitest": "^4"
-  }
+   "name": "@homayounmmdy/neo-brutalism-ui",
+   "version": "1.0.0",
+   "description": "A Neo-Brutalism React UI kit: thick borders, hard shadows, loud colors. Accessible, typed, themeable, with light and dark modes.",
+   "keywords": [
+      "react",
+      "ui",
+      "ui-kit",
+      "components",
+      "neo-brutalism",
+      "neobrutalism",
+      "design-system",
+      "tailwindcss",
+      "storybook",
+      "typescript"
+   ],
+   "homepage": "https://homayounmmdy.github.io/neo-brutalism-ui/",
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/homayounmmdy/neo-brutalism-ui.git"
+   },
+   "bugs": {
+      "url": "https://github.com/homayounmmdy/neo-brutalism-ui/issues"
+   },
+   "author": "Homayoun Mohammadi (https://github.com/homayounmmdy)",
+   "license": "MIT",
+   "type": "module",
+   "sideEffects": [
+      "**/*.css"
+   ],
+   "main": "./dist/index.cjs",
+   "module": "./dist/index.js",
+   "types": "./dist/index.d.ts",
+   "exports": {
+      ".": {
+         "import": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+         },
+         "require": {
+            "types": "./dist/index.d.cts",
+            "default": "./dist/index.cjs"
+         }
+      },
+      "./styles.css": "./dist/styles.css"
+   },
+   "files": [
+      "dist"
+   ],
+   "scripts": {
+      "storybook": "storybook dev -p 6006",
+      "build-storybook": "storybook build",
+      "build": "tsup && npm run build:css",
+      "build:css": "tailwindcss -i src/styles/index.css -o dist/styles.css --minify",
+      "typecheck": "tsc --noEmit",
+      "lint": "eslint .",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "format": "prettier --write .",
+      "format:check": "prettier --check .",
+      "prepare": "husky; npm run build",
+      "prepublishOnly": "npm run build"
+   },
+   "peerDependencies": {
+      "react": ">=18",
+      "react-dom": ">=18"
+   },
+   "devDependencies": {
+      "@eslint/js": "^9.39.5",
+      "@storybook/addon-a11y": "^10.6.3",
+      "@storybook/addon-docs": "^10.6.3",
+      "@storybook/react-vite": "^10.6.3",
+      "@tailwindcss/cli": "^4.3.5",
+      "@tailwindcss/vite": "^4.3.5",
+      "@testing-library/jest-dom": "^8.0.0",
+      "@testing-library/react": "^16.3.3",
+      "@testing-library/user-event": "^14.6.15",
+      "@types/react": "^19.3.4",
+      "@types/react-dom": "^19.3.0",
+      "@vitejs/plugin-react": "^6.3.1",
+      "eslint": "^9.39.5",
+      "eslint-plugin-react-hooks": "^7.1.1",
+      "eslint-plugin-storybook": "^10.6.3",
+      "globals": "^17.15.0",
+      "husky": "^9.1.7",
+      "jsdom": "^31.3.0",
+      "lint-staged": "^17.7.0",
+      "prettier": "^3.10.3",
+      "react": "^19.2.0",
+      "react-dom": "^19.2.0",
+      "storybook": "^10.6.3",
+      "tailwindcss": "^4.3.5",
+      "tsup": "^8.5.1",
+      "typescript": "^5.9.3",
+      "typescript-eslint": "^8.76.0",
+      "vite": "^8.4.4",
+      "vitest": "^5.1.2"
+   }
 }

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Design tokens
+   Every component reads these custom properties, so a theme is just a set
+   of overrides on :root, on .dark, or on any wrapper element.
+   ========================================================================== */
+
+:root {
+   /* Surfaces and text */
+   --nb-bg: #ffffff;
+   --nb-surface: #ffffff;
+   --nb-surface-muted: #f4f4f5;
+   --nb-fg: #000000;
+   --nb-fg-muted: #52525b;
+
+   /* The neo-brutalist frame */
+   --nb-border-color: #000000;
+   --nb-border-width: 4px;
+   --nb-border-width-thin: 2px;
+   --nb-radius: 0px;
+   --nb-shadow-color: #000000;
+   --nb-shadow-sm: 2px 2px 0 0 var(--nb-shadow-color);
+   --nb-shadow-md: 4px 4px 0 0 var(--nb-shadow-color);
+   --nb-shadow-lg: 6px 6px 0 0 var(--nb-shadow-color);
+   --nb-shadow-xl: 10px 10px 0 0 var(--nb-shadow-color);
+
+   /* Type */
+   --nb-font:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+   --nb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+   --nb-weight-bold: 700;
+   --nb-weight-black: 900;
+
+   /* Motion */
+   --nb-duration: 150ms;
+   --nb-ease: cubic-bezier(0.2, 0, 0, 1);
+
+   /* Status */
+   --nb-danger: #dc2626;
+   --nb-danger-soft: #fee2e2;
+
+   /* Default color (neutral); a color class below replaces these */
+   --nb-fill: #ffffff;
+   --nb-fill-hover: #f4f4f5;
+   --nb-on-fill: #000000;
+   --nb-accent: #000000;
+   --nb-accent-soft: #f4f4f5;
+   --nb-on-accent: #ffffff;
+   --nb-ring: #a1a1aa;
+}
+
+.dark {
+   --nb-bg: #18181b;
+   --nb-surface: #27272a;
+   --nb-surface-muted: #3f3f46;
+   --nb-fg: #fafafa;
+   --nb-fg-muted: #a1a1aa;
+   --nb-danger: #f87171;
+   --nb-danger-soft: #450a0a;
+
+   --nb-fill: #27272a;
+   --nb-fill-hover: #3f3f46;
+   --nb-on-fill: #fafafa;
+   --nb-accent: #fafafa;
+   --nb-accent-soft: #3f3f46;
+   --nb-on-accent: #000000;
+   --nb-ring: #71717a;
+}
+
+/* ---- Colors --------------------------------------------------------------
+   fill:   background of buttons, badges, alerts, stats, the active tab ...
+   accent: checked boxes, selected options, focus outlines
+   ring:   the soft glow around a focused field
+   Text on a fill or an accent stays black in both themes: loud colors,
+   hard contrast.
+   -------------------------------------------------------------------------- */
+.nb-color-yellow {
+   --nb-fill: #fde047;
+   --nb-fill-hover: #fef08a;
+   --nb-on-fill: #000;
+   --nb-accent: #eab308;
+   --nb-accent-soft: #fef9c3;
+   --nb-on-accent: #000;
+   --nb-ring: #fde047;
+}
+.nb-color-cyan {
+   --nb-fill: #22d3ee;
+   --nb-fill-hover: #67e8f9;
+   --nb-on-fill: #000;
+   --nb-accent: #06b6d4;
+   --nb-accent-soft: #cffafe;
+   --nb-on-accent: #000;
+   --nb-ring: #67e8f9;
+}
+.nb-color-pink {
+   --nb-fill: #f9a8d4;
+   --nb-fill-hover: #fbcfe8;
+   --nb-on-fill: #000;
+   --nb-accent: #ec4899;
+   --nb-accent-soft: #fce7f3;
+   --nb-on-accent: #000;
+   --nb-ring: #f9a8d4;
+}
+.nb-color-lime {
+   --nb-fill: #bef264;
+   --nb-fill-hover: #d9f99d;
+   --nb-on-fill: #000;
+   --nb-accent: #84cc16;
+   --nb-accent-soft: #ecfccb;
+   --nb-on-accent: #000;
+   --nb-ring: #bef264;
+}
+.nb-color-violet {
+   --nb-fill: #c4b5fd;
+   --nb-fill-hover: #ddd6fe;
+   --nb-on-fill: #000;
+   --nb-accent: #8b5cf6;
+   --nb-accent-soft: #ede9fe;
+   --nb-on-accent: #000;
+   --nb-ring: #c4b5fd;
+}
+.nb-color-orange {
+   --nb-fill: #fdba74;
+   --nb-fill-hover: #fed7aa;
+   --nb-on-fill: #000;
+   --nb-accent: #f97316;
+   --nb-accent-soft: #ffedd5;
+   --nb-on-accent: #000;
+   --nb-ring: #fdba74;
+}
+.nb-color-red {
+   --nb-fill: #f87171;
+   --nb-fill-hover: #fca5a5;
+   --nb-on-fill: #000;
+   --nb-accent: #ef4444;
+   --nb-accent-soft: #fee2e2;
+   --nb-on-accent: #000;
+   --nb-ring: #fca5a5;
+}
+.nb-color-green {
+   --nb-fill: #4ade80;
+   --nb-fill-hover: #86efac;
+   --nb-on-fill: #000;
+   --nb-accent: #22c55e;
+   --nb-accent-soft: #dcfce7;
+   --nb-on-accent: #000;
+   --nb-ring: #86efac;
+}
+
+/* neutral resets to black and white, even inside a colored parent */
+.nb-color-neutral {
+   --nb-fill: #ffffff;
+   --nb-fill-hover: #f4f4f5;
+   --nb-on-fill: #000000;
+   --nb-accent: #000000;
+   --nb-accent-soft: #f4f4f5;
+   --nb-on-accent: #ffffff;
+   --nb-ring: #a1a1aa;
+}
+.dark .nb-color-neutral {
+   --nb-fill: #27272a;
+   --nb-fill-hover: #3f3f46;
+   --nb-on-fill: #fafafa;
+   --nb-accent: #fafafa;
+   --nb-accent-soft: #3f3f46;
+   --nb-on-accent: #000000;
+   --nb-ring: #71717a;
+}
+
+/* Soft accents read as dark tints in dark mode */
+.dark .nb-color-yellow {
+   --nb-accent-soft: #422006;
+   --nb-accent: #facc15;
+}
+.dark .nb-color-cyan {
+   --nb-accent-soft: #083344;
+   --nb-accent: #22d3ee;
+}
+.dark .nb-color-pink {
+   --nb-accent-soft: #500724;
+   --nb-accent: #f472b6;
+}
+.dark .nb-color-lime {
+   --nb-accent-soft: #1a2e05;
+   --nb-accent: #a3e635;
+}
+.dark .nb-color-violet {
+   --nb-accent-soft: #2e1065;
+   --nb-accent: #a78bfa;
+}
+.dark .nb-color-orange {
+   --nb-accent-soft: #431407;
+   --nb-accent: #fb923c;
+}
+.dark .nb-color-red {
+   --nb-accent-soft: #450a0a;
+   --nb-accent: #f87171;
+}
+.dark .nb-color-green {
+   --nb-accent-soft: #052e16;
+   --nb-accent: #4ade80;
+}

@@ -1,0 +1,27 @@
+/* Only for the Storybook canvas */
+body {
+   margin: 0;
+   background: var(--nb-bg);
+   color: var(--nb-fg);
+   font-family: var(--nb-font);
+}
+.sb-row {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 1.25rem;
+}
+.sb-stack {
+   display: flex;
+   flex-direction: column;
+   gap: 1.25rem;
+   max-width: 28rem;
+}
+.sb-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+   gap: 1.25rem;
+}
+.sb-pad {
+   padding: 1rem;
+}

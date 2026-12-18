@@ -1,0 +1,83 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { Badge, Button, COLORS } from "../index";
+
+<Meta title="Theming" />
+
+# Theming
+
+Everything is drawn from CSS custom properties. Override them on `:root`, on `.dark`, or on any wrapper to theme just one part of a page.
+
+## Colors
+
+<Unstyled>
+   <div className="sb-row" style={{ margin: "1.5rem 0" }}>
+      {COLORS.map((color) => (
+         <Button key={color} color={color} size="sm">
+            {color}
+         </Button>
+      ))}
+   </div>
+</Unstyled>
+
+Each color sets these variables, used by every component:
+
+| Variable                        | Used for                                                  |
+| ------------------------------- | --------------------------------------------------------- |
+| `--nb-fill` / `--nb-fill-hover` | Backgrounds: buttons, badges, alerts, stats, the open tab |
+| `--nb-on-fill`                  | Text on a fill                                            |
+| `--nb-accent`                   | Checked boxes, selected options, focus outlines           |
+| `--nb-accent-soft`              | Hovered options and rows                                  |
+| `--nb-on-accent`                | Text and ticks on an accent                               |
+| `--nb-ring`                     | The glow around a focused field                           |
+
+## The frame
+
+```css
+:root {
+   --nb-border-width: 4px; /* thick borders */
+   --nb-border-width-thin: 2px;
+   --nb-border-color: #000;
+   --nb-radius: 0px; /* try 8px for a softer look */
+   --nb-shadow-color: #000;
+   --nb-shadow-sm: 2px 2px 0 0 var(--nb-shadow-color);
+   --nb-shadow-md: 4px 4px 0 0 var(--nb-shadow-color);
+   --nb-shadow-lg: 6px 6px 0 0 var(--nb-shadow-color);
+   --nb-shadow-xl: 10px 10px 0 0 var(--nb-shadow-color);
+   --nb-font: "Space Grotesk", system-ui, sans-serif;
+}
+```
+
+## Surfaces and text
+
+| Variable             | Light     | Dark      |
+| -------------------- | --------- | --------- |
+| `--nb-bg`            | `#ffffff` | `#18181b` |
+| `--nb-surface`       | `#ffffff` | `#27272a` |
+| `--nb-surface-muted` | `#f4f4f5` | `#3f3f46` |
+| `--nb-fg`            | `#000000` | `#fafafa` |
+| `--nb-fg-muted`      | `#52525b` | `#a1a1aa` |
+
+## Make your own color
+
+```css
+.nb-color-brand {
+   --nb-fill: #ff6b35;
+   --nb-fill-hover: #ff8c61;
+   --nb-on-fill: #000;
+   --nb-accent: #e85a24;
+   --nb-accent-soft: #ffe6dc;
+   --nb-on-accent: #000;
+   --nb-ring: #ffb08f;
+}
+```
+
+```tsx
+<Button className="nb-color-brand">Brand</Button>
+```
+
+<Unstyled>
+   <div className="sb-row" style={{ marginTop: "1rem" }}>
+      <Badge color="neutral">Tip</Badge> Pass `color="neutral"` too, so the built-in color doesn't
+      compete.
+   </div>
+</Unstyled>

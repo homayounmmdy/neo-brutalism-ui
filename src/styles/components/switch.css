@@ -1,0 +1,81 @@
+.nb-switch {
+   --nb-switch-w: 3.25rem;
+   --nb-switch-h: 1.75rem;
+   position: relative;
+   display: inline-flex;
+   align-items: flex-start;
+   gap: 0.65rem;
+   cursor: pointer;
+   user-select: none;
+   color: var(--nb-fg);
+}
+.nb-switch-sm {
+   --nb-switch-w: 2.5rem;
+   --nb-switch-h: 1.375rem;
+}
+.nb-switch-lg {
+   --nb-switch-w: 4rem;
+   --nb-switch-h: 2.125rem;
+}
+.nb-switch-disabled {
+   cursor: not-allowed;
+   opacity: 0.5;
+}
+.nb-switch-input {
+   position: absolute;
+   opacity: 0;
+   width: 1px;
+   height: 1px;
+   margin: 0;
+}
+.nb-switch-track {
+   position: relative;
+   flex-shrink: 0;
+   width: var(--nb-switch-w);
+   height: var(--nb-switch-h);
+   background: var(--nb-surface-muted);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   border-radius: 999px;
+   box-shadow: var(--nb-shadow-sm);
+   transition: background-color var(--nb-duration) var(--nb-ease);
+}
+.nb-switch-thumb {
+   position: absolute;
+   top: 50%;
+   left: 3px;
+   width: calc(var(--nb-switch-h) - 10px);
+   height: calc(var(--nb-switch-h) - 10px);
+   background: #fff;
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   border-radius: 50%;
+   transform: translateY(-50%);
+   transition: left var(--nb-duration) var(--nb-ease);
+}
+.nb-switch-input:checked + .nb-switch-track {
+   background: var(--nb-fill);
+}
+.nb-switch-input:checked + .nb-switch-track .nb-switch-thumb {
+   left: calc(var(--nb-switch-w) - var(--nb-switch-h) + 3px);
+}
+.nb-switch-input:focus-visible + .nb-switch-track {
+   outline: 3px solid var(--nb-accent);
+   outline-offset: 2px;
+}
+
+/* Shared by Switch, Checkbox and Radio */
+.nb-choice-content {
+   display: flex;
+   flex-direction: column;
+   gap: 0.15rem;
+   min-width: 0;
+}
+.nb-choice-label {
+   font-size: 0.9rem;
+   font-weight: var(--nb-weight-black);
+   line-height: 1.4;
+}
+.nb-choice-description {
+   font-size: 0.8rem;
+   color: var(--nb-fg-muted);
+   font-weight: 500;
+}

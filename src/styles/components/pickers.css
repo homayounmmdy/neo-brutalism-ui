@@ -1,0 +1,514 @@
+/* Date picker, Select and Checkbox.
+   Colors come from the tokens: --nb-accent, --nb-accent-soft, --nb-on-accent. */
+
+.nb-datepicker,
+.nb-select {
+   position: relative;
+}
+.nb-trigger-text {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+.nb-trigger-placeholder {
+   color: var(--nb-fg-muted);
+   font-weight: 500;
+}
+
+/* ---- Trigger icon ---- */
+.nb-datepicker-icon {
+   color: var(--nb-accent);
+   flex-shrink: 0;
+}
+
+/* ---- Popup shell (unchanged except no color here) ---- */
+.nb-datepicker-popup {
+   @apply absolute left-0 top-full z-50 mt-2 w-[19rem] p-3
+          border-4;
+   background: var(--nb-surface);
+   color: var(--nb-fg);
+   border-color: var(--nb-border-color);
+   box-shadow: var(--nb-shadow-md);
+   animation: datepicker-in 120ms ease-out;
+}
+@keyframes datepicker-in {
+   from {
+      opacity: 0;
+      transform: translateY(-4px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+/* ---- Header ---- */
+.nb-datepicker-header {
+   @apply mb-3 flex items-center gap-1;
+}
+.nb-datepicker-nav {
+   @apply flex h-7 w-7 items-center justify-center border-2  font-black transition-colors disabled:cursor-not-allowed disabled:opacity-30;
+}
+.nb-datepicker-nav:not(:disabled):hover {
+   background: var(--nb-accent-soft);
+}
+.nb-datepicker-nav:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: 1px;
+}
+.nb-datepicker-title {
+   @apply flex-1 text-center text-sm font-black whitespace-nowrap;
+}
+
+/* ---- Grid ---- */
+.nb-datepicker-grid {
+   @apply grid grid-cols-7 gap-1;
+}
+.nb-datepicker-dow {
+   @apply py-1 text-center text-xs font-black opacity-60;
+}
+
+.nb-datepicker-day {
+   @apply flex h-8 w-full items-center justify-center text-sm font-bold transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-20;
+}
+.nb-datepicker-day:not(:disabled):hover {
+   background: var(--nb-accent-soft);
+}
+.nb-datepicker-day:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: 1px;
+}
+
+.nb-datepicker-day-outside {
+   @apply opacity-30;
+}
+
+.nb-datepicker-day-today {
+   border: 2px solid var(--nb-accent);
+}
+
+.nb-datepicker-day-selected {
+   background: var(--nb-accent);
+   color: var(--nb-on-accent);
+}
+.nb-datepicker-day-selected:hover {
+   background: var(--nb-accent);
+}
+
+/* ---- Footer ---- */
+.nb-datepicker-footer {
+   @apply mt-3 flex justify-between gap-2 border-t-2  pt-3;
+}
+.nb-datepicker-footer button {
+   @apply border-2  px-3 py-1 text-xs font-black transition-colors disabled:cursor-not-allowed disabled:opacity-30;
+}
+.nb-datepicker-footer button:not(:disabled):hover {
+   background: var(--nb-accent-soft);
+}
+.nb-datepicker-footer button:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: 1px;
+}
+/* month grid */
+.nb-datepicker-months {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 4px;
+   padding: 8px;
+}
+.nb-datepicker-month {
+   padding: 10px 4px;
+   border-radius: 6px;
+   font-size: 13px;
+   font-weight: 600;
+}
+.nb-datepicker-month-selected {
+   background: var(--accent, #111);
+   color: #fff;
+}
+
+/* week list */
+.nb-datepicker-weeks {
+   max-height: 280px;
+   overflow-y: auto;
+   padding: 4px;
+}
+.nb-datepicker-week {
+   display: flex;
+   justify-content: space-between;
+   width: 100%;
+   padding: 8px 12px;
+   border-radius: 6px;
+   font-size: 13px;
+}
+.nb-datepicker-week-selected {
+   background: var(--accent, #111);
+   color: #fff;
+}
+.nb-datepicker-week-num {
+   font-weight: 700;
+}
+.nb-datepicker-week-range {
+   opacity: 0.7;
+   font-size: 12px;
+}
+
+/* time columns */
+.nb-datepicker-time {
+   display: flex;
+   gap: 4px;
+   padding: 8px;
+}
+.nb-datepicker-time-col {
+   flex: 1;
+   max-height: 240px;
+   overflow-y: auto;
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+}
+.nb-datepicker-time-btn {
+   padding: 6px;
+   border-radius: 4px;
+   font-variant-numeric: tabular-nums;
+   font-size: 14px;
+}
+.nb-datepicker-time-selected {
+   background: var(--accent, #111);
+   color: #fff;
+}
+
+/* datetime-local: side-by-side */
+.nb-datepicker-popup-datetime-local .nb-datepicker-body-datetime-local {
+   display: flex;
+   gap: 8px;
+   padding: 8px;
+}
+.nb-datepicker-popup-datetime-local .nb-datepicker-grid {
+   flex: 1;
+   padding: 0;
+}
+.nb-datepicker-time-inline {
+   max-height: 260px;
+   padding: 0;
+   width: 110px;
+}
+
+/* ============================================
+   Option rows — variant-aware neobrutalist
+   ============================================ */
+
+.nb-select-option {
+   @apply relative flex cursor-pointer items-center gap-2 px-3 py-2 text-sm font-bold;
+   min-height: 2.25rem; /* 36px — same height for single & multi */
+   transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      transform 80ms ease;
+}
+
+/* Press feedback */
+.nb-select-option:active:not(.nb-select-option-disabled) {
+   transform: scale(0.985);
+}
+
+/* Keyboard focus ring */
+.nb-select-option:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: -2px;
+}
+
+/* ---- Active (hover / keyboard) ---- */
+.nb-select-option-active {
+   background: var(--nb-accent-soft);
+}
+.nb-select-option-active::before {
+   content: "";
+   position: absolute;
+   left: 0;
+   top: 0;
+   bottom: 0;
+   width: 3px;
+   background: var(--nb-accent);
+   animation: select-bar-in 120ms ease-out;
+}
+
+@keyframes select-bar-in {
+   from {
+      transform: scaleY(0);
+   }
+   to {
+      transform: scaleY(1);
+   }
+}
+
+/* ---- Selected ---- */
+.nb-select-option-selected {
+   background: var(--nb-accent);
+   color: var(--nb-on-accent);
+}
+.nb-select-option-selected::before {
+   content: "";
+   position: absolute;
+   left: 0;
+   top: 0;
+   bottom: 0;
+   width: 3px;
+   background: var(--nb-on-accent); /* inverted bar — visible on accent fill */
+}
+
+/* Selected + hovered / keyboard-active: keep readable, add lift */
+.nb-select-option-selected.nb-select-option-active {
+   filter: brightness(1.08);
+}
+
+/* ---- Disabled ---- */
+.nb-select-option-disabled {
+   @apply cursor-not-allowed opacity-30;
+}
+
+/* ---- Label ---- */
+.nb-select-option-label {
+   @apply flex-1 truncate;
+}
+
+/* ---- Checkbox (multi-select) ---- */
+.nb-select-check {
+   @apply flex shrink-0 items-center justify-center;
+   width: 1rem;
+   height: 1rem;
+   border: 2px solid currentColor;
+   transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+}
+.nb-select-option-selected .nb-select-check {
+   background: var(--nb-on-accent);
+   border-color: var(--nb-on-accent);
+   color: var(--nb-accent); /* check drawn in accent on accent-fg fill */
+}
+
+/* ---- Checkmark pop-in (multi checkbox AND single right-hand tick) ---- */
+.nb-select-check svg,
+.nb-select-option-selected > svg {
+   animation: select-check-in 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes select-check-in {
+   from {
+      transform: scale(0);
+      opacity: 0;
+   }
+   to {
+      transform: scale(1);
+      opacity: 1;
+   }
+}
+
+/* ---- Group labels + dividers ---- */
+.nb-select-group-label {
+   @apply px-3 pb-1 pt-2 text-xs font-black uppercase tracking-wider;
+   color: var(--nb-accent);
+   opacity: 0.75;
+}
+.nb-select-options > [role="group"] + [role="group"] {
+   border-top: 1px solid rgb(0 0 0 / 0.08);
+   margin-top: 0.25rem;
+   padding-top: 0.25rem;
+}
+.dark .nb-select-options > [role="group"] + [role="group"] {
+   border-top-color: rgb(255 255 255 / 0.08);
+}
+/* ---- Popup shell ---- */
+.nb-select-popup {
+   @apply overflow-hidden p-0;
+   min-width: 100%;
+}
+.nb-select-options {
+   @apply overflow-y-auto p-1;
+}
+
+/* ---- Rows ---- */
+.nb-select-option {
+   @apply flex cursor-pointer items-center gap-2 rounded-none px-3 py-2 text-sm font-bold transition-colors;
+}
+.nb-select-option-active {
+   background: var(--nb-accent-soft);
+}
+.nb-select-option-selected {
+   background: var(--nb-accent);
+   color: var(--nb-on-accent);
+}
+.nb-select-option-selected.nb-select-option-active {
+   background: var(--nb-accent);
+   color: var(--nb-on-accent);
+   filter: brightness(1.08);
+}
+.nb-select-option-disabled {
+   @apply cursor-not-allowed opacity-30;
+}
+.nb-select-option:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: -2px;
+}
+
+.nb-select-check {
+   @apply flex h-4 w-4 shrink-0 items-center justify-center;
+}
+.nb-select-option-label {
+   @apply flex-1 truncate;
+}
+
+/* ---- Group labels ---- */
+.nb-select-group-label {
+   @apply px-3 py-1.5 text-xs font-black uppercase tracking-wide opacity-60;
+}
+
+/* ---- Empty state ---- */
+.nb-select-empty {
+   @apply px-3 py-6 text-center text-sm opacity-50;
+}
+
+/* ---- Footer ---- */
+.nb-select-footer {
+   @apply flex justify-between gap-2 border-t-2  px-3 py-2;
+}
+.nb-select-footer button {
+   @apply border-2  px-3 py-1 text-xs font-black transition-colors disabled:cursor-not-allowed disabled:opacity-30;
+}
+.nb-select-footer button:not(:disabled):hover {
+   background: var(--nb-accent-soft);
+}
+.nb-select-footer button:focus-visible {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: 1px;
+}
+
+/* ---- Trigger label truncation ---- */
+.nb-select-trigger-text {
+   @apply truncate;
+}
+
+/* ============================================
+   Checkbox
+   ============================================ */
+
+.nb-checkbox {
+   @apply relative inline-flex cursor-pointer select-none items-start gap-2;
+   --cb-size: 1.25rem;
+}
+
+.nb-checkbox[data-size="sm"] {
+   --cb-size: 1rem;
+}
+.nb-checkbox[data-size="md"] {
+   --cb-size: 1.25rem;
+}
+.nb-checkbox[data-size="lg"] {
+   --cb-size: 1.5rem;
+}
+
+.nb-checkbox[data-disabled="true"] {
+   @apply cursor-not-allowed;
+}
+
+.nb-checkbox-input {
+   position: absolute;
+   opacity: 0;
+   width: 1px;
+   height: 1px;
+   margin: 0;
+   pointer-events: none;
+}
+
+/* ---- Box ---- */
+.nb-checkbox-box {
+   position: relative;
+   flex-shrink: 0;
+   width: var(--cb-size);
+   height: var(--cb-size);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   background: var(--nb-surface);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-top: 0.0625rem; /* optical alignment with label baseline */
+   transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+}
+
+.nb-checkbox-check {
+   width: 65%;
+   height: 65%;
+   color: var(--nb-on-accent);
+   transform: scale(0);
+   transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nb-checkbox-dash {
+   position: absolute;
+   width: 60%;
+   height: 2.5px;
+   background: var(--nb-on-accent);
+   transform: scaleX(0);
+   transition: transform 120ms ease-out;
+}
+
+/* ---- Checked ---- */
+.nb-checkbox-input:checked + .nb-checkbox-box {
+   background: var(--nb-accent);
+   border-color: var(--nb-accent);
+}
+.nb-checkbox-input:checked + .nb-checkbox-box .nb-checkbox-check {
+   transform: scale(1);
+}
+
+/* ---- Indeterminate ---- */
+.nb-checkbox-input:indeterminate + .nb-checkbox-box {
+   background: var(--nb-accent);
+   border-color: var(--nb-accent);
+}
+.nb-checkbox-input:indeterminate + .nb-checkbox-box .nb-checkbox-dash {
+   transform: scaleX(1);
+}
+.nb-checkbox-input:indeterminate + .nb-checkbox-box .nb-checkbox-check {
+   transform: scale(0);
+}
+
+/* ---- Focus ring ---- */
+.nb-checkbox-input:focus-visible + .nb-checkbox-box {
+   outline: 2px solid var(--nb-accent);
+   outline-offset: 2px;
+}
+
+/* ---- Hover / press feedback ---- */
+.nb-checkbox:hover .nb-checkbox-input:not(:disabled) + .nb-checkbox-box {
+   box-shadow: 2px 2px 0 0 var(--nb-accent);
+}
+.nb-checkbox:active .nb-checkbox-input:not(:disabled) + .nb-checkbox-box {
+   box-shadow: none;
+}
+
+/* ---- Disabled ---- */
+.nb-checkbox-input:disabled + .nb-checkbox-box,
+.nb-checkbox-input:disabled ~ .nb-checkbox-content {
+   @apply opacity-40;
+}
+
+/* No reset is assumed: give the popup buttons a clean base (low specificity,
+   so the state classes above still win). */
+:where(.nb-datepicker-popup) button {
+   background: transparent;
+   color: inherit;
+   border: 0;
+   cursor: pointer;
+   padding: 0;
+}
+:where(.nb-datepicker-nav, .nb-datepicker-footer button, .nb-select-footer button) {
+   border: var(--nb-border-width-thin) solid var(--nb-border-color) !important;
+}
+:where(.nb-datepicker-footer button, .nb-select-footer button) {
+   padding: 0.25rem 0.75rem !important;
+}

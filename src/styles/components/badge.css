@@ -1,0 +1,26 @@
+.nb-badge {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.25rem;
+   font-weight: var(--nb-weight-black);
+   text-transform: uppercase;
+   letter-spacing: 0.03em;
+   line-height: 1;
+   background: var(--nb-fill);
+   color: var(--nb-on-fill);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   border-radius: var(--nb-radius);
+   box-shadow: var(--nb-shadow-sm);
+}
+.nb-badge-sm {
+   padding: 0.2rem 0.4rem;
+   font-size: 0.625rem;
+}
+.nb-badge-md {
+   padding: 0.3rem 0.55rem;
+   font-size: 0.75rem;
+}
+.nb-badge-lg {
+   padding: 0.4rem 0.75rem;
+   font-size: 0.875rem;
+}

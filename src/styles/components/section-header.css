@@ -1,0 +1,42 @@
+.nb-section-header {
+   width: fit-content;
+   color: var(--nb-fg);
+}
+.nb-section-header-title {
+   margin: 0 0 0.5rem;
+   font-weight: var(--nb-weight-black);
+   text-transform: uppercase;
+   line-height: 1;
+   transition: transform 300ms var(--nb-ease);
+   transform-origin: left;
+}
+.nb-section-header-sm .nb-section-header-title {
+   font-size: 1.875rem;
+}
+.nb-section-header-md .nb-section-header-title {
+   font-size: 2.5rem;
+}
+.nb-section-header-lg .nb-section-header-title {
+   font-size: 3.5rem;
+}
+.nb-section-header-bar {
+   height: 0.5rem;
+   width: 5rem;
+   background: var(--nb-fg);
+   border: var(--nb-border-width-thin) solid var(--nb-border-color);
+   transition: width 500ms var(--nb-ease);
+}
+.nb-section-header:not(.nb-section-header-neutral) .nb-section-header-bar {
+   background: var(--nb-fill);
+}
+.nb-section-header:hover .nb-section-header-bar {
+   width: 100%;
+}
+.nb-section-header:hover .nb-section-header-title {
+   transform: scale(1.03);
+}
+.nb-section-header-subtitle {
+   margin: 0.75rem 0 0;
+   color: var(--nb-fg-muted);
+   font-weight: var(--nb-weight-bold);
+}
